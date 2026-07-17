@@ -59,13 +59,24 @@ debugging, review, security, testing, browser QA, research, and release work.
 
     npm run eval
 
+Export the same allowlisted aggregate comparison as CSV or as an interactive, printable HTML
+dashboard. Open the HTML in a browser and use Print to save PDF.
+
+    node dist/cli.js eval --format csv > orchestra-evaluation.csv
+    node dist/cli.js eval --format html > orchestra-evaluation.html
+
 It compares three deterministic strategies against identical tasks:
 
 - ECC alone
 - gstack alone
 - Orchestra, which can select across both plus native tools
 
-These are routing and permission evaluations, not claims about model answer quality.
+These are routing and permission evaluations, not claims about model answer quality. Every JSON,
+CSV, and HTML result includes an evidence status and message. An empty task set reports zero
+coverage, `insufficient` evidence, and no routing claim. Risk recall is `null` in JSON and
+`not_available` in CSV (`not available` in HTML) when no expected risk labels exist, rather than
+reporting a vacuous perfect score. Evaluation results are candidates for human review; execution
+still passes through the permission gate and cannot infer approval from a benchmark.
 
 ## Install and release artifacts
 
@@ -90,3 +101,16 @@ two-minute demo with:
 
 See docs/architecture.md, docs/threat-model.md, and
 docs/testing/orchestra-router.tdd.md for design and evidence.
+
+## Responsible operations
+
+Routes are local, deterministic, and explainable through matched terms, candidate scores,
+permission status, fixed adapters, and a redacted hash-chained trace. Identity-only context is
+covered by counterfactual routing tests. CSV excludes task descriptions and trace payloads; HTML
+uses only aggregate strategy metrics.
+
+- [Privacy and local analysis](PRIVACY.md)
+- [Reviewer training](docs/REVIEWER_TRAINING.md)
+- [Deployment runbook](docs/DEPLOYMENT_RUNBOOK.md)
+- [Counterfactual and fairness checks](docs/FAIRNESS_AND_COUNTERFACTUALS.md)
+- [Outcome metrics](docs/METRICS.md)

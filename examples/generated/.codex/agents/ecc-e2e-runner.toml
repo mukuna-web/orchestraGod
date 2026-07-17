@@ -1,0 +1,3 @@
+# Generated from orchestra.manifest.json.
+sandbox_mode = "workspace-write"
+developer_instructions = "Authors and runs deterministic end-to-end tests. Use the pinned capability source at .orchestra/sources/ecc/agents/e2e-runner.md. Respect orchestra-router permission decisions."

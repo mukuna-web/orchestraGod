@@ -1,0 +1,3 @@
+# Generated from orchestra.manifest.json.
+sandbox_mode = "read-only"
+developer_instructions = "Shapes product ideas, customer problems, and scope before implementation. Use the pinned capability source at .orchestra/sources/gstack/skills/office-hours/SKILL.md. Respect orchestra-router permission decisions."

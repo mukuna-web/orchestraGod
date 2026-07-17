@@ -1,5 +1,5 @@
 export { generateAllHostConfigs, writeHostConfigs } from './config/generator.js'
-export { runComparison } from './eval/comparison.js'
+export { comparisonToCsv, comparisonToHtml, runComparison } from './eval/comparison.js'
 export { loadEvalTasks } from './eval/load.js'
 export type { EvalResult, EvalTask } from './eval/types.js'
 export { loadManifest } from './manifest/load.js'

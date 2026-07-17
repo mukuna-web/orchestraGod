@@ -1,0 +1,3 @@
+# Generated from orchestra.manifest.json.
+sandbox_mode = "read-only"
+developer_instructions = "Runs interactive browser QA and reports reproducible failures. Use the pinned capability source at .orchestra/sources/gstack/skills/qa/SKILL.md. Respect orchestra-router permission decisions."

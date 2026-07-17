@@ -15,6 +15,7 @@
     "orchestra.manifest.json",
     "sources.lock.json",
     "eval",
+    "docs",
     "licenses",
     "README.md",
     "LICENSE",

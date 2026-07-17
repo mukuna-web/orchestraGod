@@ -1,0 +1,3 @@
+# Generated from orchestra.manifest.json.
+sandbox_mode = "read-only"
+developer_instructions = "Reviews an engineering plan for completeness and operational risk. Use the pinned capability source at .orchestra/sources/gstack/skills/plan-eng-review/SKILL.md. Respect orchestra-router permission decisions."

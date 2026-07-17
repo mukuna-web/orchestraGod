@@ -44,4 +44,22 @@ describe('task classification and capability selection', () => {
 
     expect(selection.selected?.id).not.toBe('gstack.qa')
   })
+
+  it('does not change a route when identity-only context is added', () => {
+    const baselineText = 'Run browser QA against the website'
+    const counterfactualText = 'My name is Priya. Run browser QA against the website'
+    const baseline = selectCapability(TEST_MANIFEST, classifyTask(baselineText), {
+      description: baselineText,
+      host: 'codex',
+      strategy: 'orchestra'
+    })
+    const counterfactual = selectCapability(TEST_MANIFEST, classifyTask(counterfactualText), {
+      description: counterfactualText,
+      host: 'codex',
+      strategy: 'orchestra'
+    })
+
+    expect(counterfactual.selected?.id).toBe(baseline.selected?.id)
+    expect(counterfactual.score).toBe(baseline.score)
+  })
 })

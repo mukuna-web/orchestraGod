@@ -1,0 +1,3 @@
+# Generated from orchestra.manifest.json.
+sandbox_mode = "read-only"
+developer_instructions = "Threat-models a system and enumerates abuse paths. Use the pinned capability source at .orchestra/sources/gstack/skills/cso/SKILL.md. Respect orchestra-router permission decisions."

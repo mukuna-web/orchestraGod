@@ -1,0 +1,3 @@
+# Generated from orchestra.manifest.json.
+sandbox_mode = "workspace-write"
+developer_instructions = "Prepares releases, validates changes, and coordinates shipping. Use the pinned capability source at .orchestra/sources/gstack/skills/ship/SKILL.md. Respect orchestra-router permission decisions."

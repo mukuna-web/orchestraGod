@@ -1,0 +1,3 @@
+# Generated from orchestra.manifest.json.
+sandbox_mode = "read-only"
+developer_instructions = "Reads the current Git worktree status with a fixed command adapter. Use the pinned capability source at git status --short. Respect orchestra-router permission decisions."

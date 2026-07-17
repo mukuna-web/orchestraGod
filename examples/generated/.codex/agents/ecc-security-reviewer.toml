@@ -1,0 +1,3 @@
+# Generated from orchestra.manifest.json.
+sandbox_mode = "read-only"
+developer_instructions = "Reviews source code for exploitable security defects. Use the pinned capability source at .orchestra/sources/ecc/agents/security-reviewer.md. Respect orchestra-router permission decisions."

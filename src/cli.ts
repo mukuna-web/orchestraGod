@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { generateAllHostConfigs, writeHostConfigs } from './config/generator.js'
-import { runComparison } from './eval/comparison.js'
+import { comparisonToCsv, comparisonToHtml, runComparison } from './eval/comparison.js'
 import { loadEvalTasks } from './eval/load.js'
 import {
   HOST_IDS,
@@ -41,6 +41,7 @@ const VALUE_OPTIONS = new Set([
   '--cwd',
   '--output',
   '--tasks',
+  '--format',
   '--lock',
   '--root'
 ])
@@ -179,7 +180,17 @@ async function evalCommand(
   const tasks = await loadEvalTasks(
     filePath(environment.cwd, option(parsed, '--tasks'), 'eval/tasks.json')
   )
-  environment.stdout(JSON.stringify(runComparison(manifest, tasks), null, 2) + '\n')
+  const results = runComparison(manifest, tasks)
+  const format = option(parsed, '--format') ?? 'json'
+  if (format === 'json') {
+    environment.stdout(JSON.stringify(results, null, 2) + '\n')
+  } else if (format === 'csv') {
+    environment.stdout(comparisonToCsv(results))
+  } else if (format === 'html') {
+    environment.stdout(comparisonToHtml(results) + '\n')
+  } else {
+    throw new TypeError('unsupported evaluation format ' + format)
+  }
   return 0
 }
 
@@ -238,7 +249,7 @@ function help(environment: CliEnvironment): number {
     [
       'orchestra route <task> [--host codex] [--strategy orchestra] [--execute]',
       'orchestra generate [--output generated]',
-      'orchestra eval [--tasks eval/tasks.json]',
+      'orchestra eval [--tasks eval/tasks.json] [--format json|csv|html]',
       'orchestra sources sync [--root .orchestra/sources]',
       'orchestra manifest validate',
       'orchestra trace verify <trace.jsonl>',

@@ -61,3 +61,30 @@ Coverage from the final suite:
 
 The eval measures deterministic routing, risk recall, and estimated routing cost. It does
 not claim to measure model answer quality.
+
+## Evaluation-evidence abstention follow-up (2026-07-16)
+
+No external plan was used. The user journey was: as an evaluation operator, I want empty or
+unlabelled suites to expose unavailable evidence consistently, so that JSON, CSV, and HTML cannot
+turn missing evidence into an apparent perfect result.
+
+| Guarantee | Test | Type | Result |
+| --- | --- | --- | --- |
+| Empty suites carry `insufficient` status and `null` risk recall in JSON | `tests/cli.test.ts` empty JSON case | integration | PASS |
+| CSV carries the same status and renders unavailable risk recall as `not_available` | `tests/eval.test.ts` and `tests/cli.test.ts` empty CSV cases | unit + integration | PASS |
+| HTML states insufficient evidence and renders unavailable risk recall as `not available` | `tests/eval.test.ts` and `tests/cli.test.ts` empty HTML cases | unit + integration | PASS |
+| A non-empty suite with no expected risk labels does not receive vacuous 1.0 risk recall | `tests/eval.test.ts` no-risk-label case | unit | PASS |
+
+RED evidence: the focused Vitest command ran 15 tests; 4 failed on the absent status fields,
+old CSV schema, and vacuous `riskRecall: 1`, while 11 unrelated cases passed. GREEN evidence: the
+same command passed all 15 tests after the minimal implementation.
+
+Final verification used `npm run verify`: 12 files and 43 tests passed, with 89.88% statements,
+82.01% branches, 93.61% functions, and 89.80% lines. `npm run test:installer` passed and
+`npm audit --audit-level=moderate` reported zero vulnerabilities. No intermediate checkpoint
+commits were created because the publication workflow required the changes to remain staged for a
+single owner-authored commit; this section preserves the RED/GREEN evidence for that merge.
+
+`sufficient` means only that the declared suite is non-empty. It is not a claim that the task set
+is statistically representative. Risk recall remains unavailable whenever no expected risk labels
+are present.

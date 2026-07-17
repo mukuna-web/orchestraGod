@@ -87,6 +87,47 @@ describe('orchestra CLI', () => {
     expect(report[2].taskCount).toBe(40)
   })
 
+  it('emits evaluation CSV and HTML formats', async () => {
+    const csv = captureEnvironment()
+    const html = captureEnvironment()
+
+    expect(await main(['eval', '--format', 'csv'], csv.environment)).toBe(0)
+    expect(csv.stdout.join('')).toContain('strategy,evidence_status,evidence_message,task_count')
+    expect(await main(['eval', '--format', 'html'], html.environment)).toBe(0)
+    expect(html.stdout.join('')).toContain('Orchestra evaluation')
+  })
+
+  it('emits explicit insufficient-evidence status for empty JSON, CSV, and HTML', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'orchestra-empty-eval-'))
+    const tasksPath = join(directory, 'tasks.json')
+    try {
+      await writeFile(tasksPath, '[]\n', 'utf8')
+      const json = captureEnvironment()
+      const csv = captureEnvironment()
+      const html = captureEnvironment()
+
+      expect(await main(['eval', '--tasks', tasksPath], json.environment)).toBe(0)
+      expect(JSON.parse(json.stdout.join(''))[0]).toMatchObject({
+        evidenceStatus: 'insufficient',
+        riskRecall: null
+      })
+
+      expect(
+        await main(['eval', '--tasks', tasksPath, '--format', 'csv'], csv.environment)
+      ).toBe(0)
+      expect(csv.stdout.join('')).toContain('ecc,insufficient,')
+      expect(csv.stdout.join('')).toContain(',not_available,')
+
+      expect(
+        await main(['eval', '--tasks', tasksPath, '--format', 'html'], html.environment)
+      ).toBe(0)
+      expect(html.stdout.join('')).toContain('Insufficient evidence')
+      expect(html.stdout.join('')).toContain('not available')
+    } finally {
+      await rm(directory, { recursive: true, force: true })
+    }
+  })
+
   it('executes an approved fixed command adapter', async () => {
     const runner = vi.fn().mockResolvedValue({ exitCode: 0, stdout: 'clean', stderr: '' })
     const capture = captureEnvironment({ runner })

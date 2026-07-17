@@ -1,0 +1,3 @@
+# Generated from orchestra.manifest.json.
+sandbox_mode = "read-only"
+developer_instructions = "Reviews TypeScript changes for correctness, safety, and maintainability. Use the pinned capability source at .orchestra/sources/ecc/agents/typescript-reviewer.md. Respect orchestra-router permission decisions."

@@ -1,0 +1,3 @@
+# Generated from orchestra.manifest.json.
+sandbox_mode = "read-only"
+developer_instructions = "Produces architecture decisions for complex engineering systems. Use the pinned capability source at .orchestra/sources/ecc/agents/architect.md. Respect orchestra-router permission decisions."

@@ -11,10 +11,12 @@ export interface EvalTask {
 
 export interface EvalResult {
   readonly strategy: 'ecc' | 'gstack' | 'orchestra'
+  readonly evidenceStatus: 'sufficient' | 'insufficient'
+  readonly evidenceMessage: string
   readonly taskCount: number
   readonly routedCount: number
   readonly coverage: number
   readonly classificationAccuracy: number
-  readonly riskRecall: number
+  readonly riskRecall: number | null
   readonly averageCostUsd: number
 }

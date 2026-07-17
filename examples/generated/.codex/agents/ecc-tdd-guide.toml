@@ -1,0 +1,3 @@
+# Generated from orchestra.manifest.json.
+sandbox_mode = "workspace-write"
+developer_instructions = "Implements, debugs, and tests code through a RED-GREEN-refactor loop. Use the pinned capability source at .orchestra/sources/ecc/agents/tdd-guide.md. Respect orchestra-router permission decisions."

@@ -1,0 +1,17 @@
+---
+description: Route work through the typed Orchestra capability manifest
+globs:
+alwaysApply: true
+---
+
+Run orchestra route before choosing an agent or skill.
+Never execute a route whose permission status is not allowed.
+
+- ecc.security-reviewer handles security, review. Source: .orchestra/sources/ecc/agents/security-reviewer.md
+- ecc.tdd-guide handles implementation, debugging, testing. Source: .orchestra/sources/ecc/agents/tdd-guide.md
+- ecc.typescript-reviewer handles review. Source: .orchestra/sources/ecc/agents/typescript-reviewer.md
+- ecc.e2e-runner handles testing. Source: .orchestra/sources/ecc/agents/e2e-runner.md
+- ecc.architect handles planning. Source: .orchestra/sources/ecc/agents/architect.md
+- gstack.office-hours handles planning, research. Source: .orchestra/sources/gstack/skills/office-hours/SKILL.md
+- gstack.plan-eng-review handles planning. Source: .orchestra/sources/gstack/skills/plan-eng-review/SKILL.md
+- orchestra.git-status handles review. Source: git status --short
