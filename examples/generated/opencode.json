@@ -1,0 +1,155 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "ecc-security-reviewer": {
+      "description": "Reviews source code for exploitable security defects.",
+      "mode": "subagent",
+      "prompt": "Reviews source code for exploitable security defects. Load the pinned source at .orchestra/sources/ecc/agents/security-reviewer.md and enforce the router permission decision.",
+      "permission": {
+        "read": "allow",
+        "edit": "deny",
+        "bash": "deny",
+        "webfetch": "deny"
+      }
+    },
+    "ecc-tdd-guide": {
+      "description": "Implements, debugs, and tests code through a RED-GREEN-refactor loop.",
+      "mode": "subagent",
+      "prompt": "Implements, debugs, and tests code through a RED-GREEN-refactor loop. Load the pinned source at .orchestra/sources/ecc/agents/tdd-guide.md and enforce the router permission decision.",
+      "permission": {
+        "read": "allow",
+        "edit": "ask",
+        "bash": {
+          "*": "ask",
+          "git status*": "allow"
+        },
+        "webfetch": "deny"
+      }
+    },
+    "ecc-typescript-reviewer": {
+      "description": "Reviews TypeScript changes for correctness, safety, and maintainability.",
+      "mode": "subagent",
+      "prompt": "Reviews TypeScript changes for correctness, safety, and maintainability. Load the pinned source at .orchestra/sources/ecc/agents/typescript-reviewer.md and enforce the router permission decision.",
+      "permission": {
+        "read": "allow",
+        "edit": "deny",
+        "bash": "deny",
+        "webfetch": "deny"
+      }
+    },
+    "ecc-e2e-runner": {
+      "description": "Authors and runs deterministic end-to-end tests.",
+      "mode": "subagent",
+      "prompt": "Authors and runs deterministic end-to-end tests. Load the pinned source at .orchestra/sources/ecc/agents/e2e-runner.md and enforce the router permission decision.",
+      "permission": {
+        "read": "allow",
+        "edit": "ask",
+        "bash": {
+          "*": "ask",
+          "git status*": "allow"
+        },
+        "webfetch": "allow"
+      }
+    },
+    "ecc-architect": {
+      "description": "Produces architecture decisions for complex engineering systems.",
+      "mode": "subagent",
+      "prompt": "Produces architecture decisions for complex engineering systems. Load the pinned source at .orchestra/sources/ecc/agents/architect.md and enforce the router permission decision.",
+      "permission": {
+        "read": "allow",
+        "edit": "deny",
+        "bash": "deny",
+        "webfetch": "deny"
+      }
+    },
+    "gstack-office-hours": {
+      "description": "Shapes product ideas, customer problems, and scope before implementation.",
+      "mode": "subagent",
+      "prompt": "Shapes product ideas, customer problems, and scope before implementation. Load the pinned source at .orchestra/sources/gstack/skills/office-hours/SKILL.md and enforce the router permission decision.",
+      "permission": {
+        "read": "allow",
+        "edit": "deny",
+        "bash": "deny",
+        "webfetch": "deny"
+      }
+    },
+    "gstack-plan-eng-review": {
+      "description": "Reviews an engineering plan for completeness and operational risk.",
+      "mode": "subagent",
+      "prompt": "Reviews an engineering plan for completeness and operational risk. Load the pinned source at .orchestra/sources/gstack/skills/plan-eng-review/SKILL.md and enforce the router permission decision.",
+      "permission": {
+        "read": "allow",
+        "edit": "deny",
+        "bash": "deny",
+        "webfetch": "deny"
+      }
+    },
+    "gstack-qa": {
+      "description": "Runs interactive browser QA and reports reproducible failures.",
+      "mode": "subagent",
+      "prompt": "Runs interactive browser QA and reports reproducible failures. Load the pinned source at .orchestra/sources/gstack/skills/qa/SKILL.md and enforce the router permission decision.",
+      "permission": {
+        "read": "allow",
+        "edit": "deny",
+        "bash": {
+          "*": "ask",
+          "git status*": "allow"
+        },
+        "webfetch": "allow"
+      }
+    },
+    "gstack-ship": {
+      "description": "Prepares releases, validates changes, and coordinates shipping.",
+      "mode": "subagent",
+      "prompt": "Prepares releases, validates changes, and coordinates shipping. Load the pinned source at .orchestra/sources/gstack/skills/ship/SKILL.md and enforce the router permission decision.",
+      "permission": {
+        "read": "allow",
+        "edit": "ask",
+        "bash": {
+          "*": "ask",
+          "git status*": "allow"
+        },
+        "webfetch": "deny"
+      }
+    },
+    "gstack-cso": {
+      "description": "Threat-models a system and enumerates abuse paths.",
+      "mode": "subagent",
+      "prompt": "Threat-models a system and enumerates abuse paths. Load the pinned source at .orchestra/sources/gstack/skills/cso/SKILL.md and enforce the router permission decision.",
+      "permission": {
+        "read": "allow",
+        "edit": "deny",
+        "bash": "deny",
+        "webfetch": "deny"
+      }
+    },
+    "gstack-investigate": {
+      "description": "Performs evidence-first runtime root-cause investigation.",
+      "mode": "subagent",
+      "prompt": "Performs evidence-first runtime root-cause investigation. Load the pinned source at .orchestra/sources/gstack/skills/investigate/SKILL.md and enforce the router permission decision.",
+      "permission": {
+        "read": "allow",
+        "edit": "deny",
+        "bash": {
+          "*": "ask",
+          "git status*": "allow"
+        },
+        "webfetch": "deny"
+      }
+    },
+    "orchestra-git-status": {
+      "description": "Reads the current Git worktree status with a fixed command adapter.",
+      "mode": "subagent",
+      "prompt": "Reads the current Git worktree status with a fixed command adapter. Load the pinned source at git status --short and enforce the router permission decision.",
+      "permission": {
+        "read": "allow",
+        "edit": "deny",
+        "bash": {
+          "*": "ask",
+          "git status*": "allow"
+        },
+        "webfetch": "deny"
+      }
+    }
+  }
+}

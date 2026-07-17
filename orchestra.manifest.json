@@ -1,0 +1,183 @@
+{
+  "schemaVersion": "1.0",
+  "name": "orchestra-router",
+  "policy": {
+    "autoAllow": ["filesystem-read", "network-read"],
+    "requireApproval": [
+      "filesystem-write",
+      "network-write",
+      "subprocess",
+      "destructive",
+      "deployment"
+    ],
+    "deny": ["credential-access"]
+  },
+  "hosts": [
+    {"id": "codex", "displayName": "Codex", "configPath": ".codex/config.toml"},
+    {"id": "claude-code", "displayName": "Claude Code", "configPath": "CLAUDE.md"},
+    {"id": "opencode", "displayName": "OpenCode", "configPath": "opencode.json"},
+    {
+      "id": "cursor",
+      "displayName": "Cursor",
+      "configPath": ".cursor/rules/orchestra-router.mdc"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "ecc.security-reviewer",
+      "provider": "ecc",
+      "kind": "agent",
+      "summary": "Reviews source code for exploitable security defects.",
+      "taskKinds": ["security", "review"],
+      "keywords": ["security", "injection", "vulnerability", "authorization", "unsafe"],
+      "tools": ["filesystem", "search"],
+      "risks": ["filesystem-read"],
+      "cost": {"tokens": 6000, "latencyMs": 45000, "usd": 0.08},
+      "hosts": ["codex", "claude-code", "opencode", "cursor"],
+      "adapter": {"type": "prompt", "entrypoint": "agents/security-reviewer.md"}
+    },
+    {
+      "id": "ecc.tdd-guide",
+      "provider": "ecc",
+      "kind": "agent",
+      "summary": "Implements, debugs, and tests code through a RED-GREEN-refactor loop.",
+      "taskKinds": ["implementation", "debugging", "testing"],
+      "keywords": ["implement", "test", "fix", "refactor", "coverage"],
+      "tools": ["filesystem", "test-runner"],
+      "risks": ["filesystem-write", "subprocess"],
+      "cost": {"tokens": 9000, "latencyMs": 90000, "usd": 0.14},
+      "hosts": ["codex", "claude-code", "opencode", "cursor"],
+      "adapter": {"type": "prompt", "entrypoint": "agents/tdd-guide.md"}
+    },
+    {
+      "id": "ecc.typescript-reviewer",
+      "provider": "ecc",
+      "kind": "agent",
+      "summary": "Reviews TypeScript changes for correctness, safety, and maintainability.",
+      "taskKinds": ["review"],
+      "keywords": ["typescript", "type safety", "code review"],
+      "tools": ["filesystem", "search"],
+      "risks": ["filesystem-read"],
+      "cost": {"tokens": 5000, "latencyMs": 40000, "usd": 0.07},
+      "hosts": ["codex", "claude-code", "opencode", "cursor"],
+      "adapter": {"type": "prompt", "entrypoint": "agents/typescript-reviewer.md"}
+    },
+    {
+      "id": "ecc.e2e-runner",
+      "provider": "ecc",
+      "kind": "agent",
+      "summary": "Authors and runs deterministic end-to-end tests.",
+      "taskKinds": ["testing"],
+      "keywords": ["e2e", "playwright", "end-to-end"],
+      "tools": ["filesystem", "browser", "test-runner"],
+      "risks": ["filesystem-write", "network-read", "subprocess"],
+      "cost": {"tokens": 8000, "latencyMs": 120000, "usd": 0.12},
+      "hosts": ["codex", "claude-code", "opencode", "cursor"],
+      "adapter": {"type": "prompt", "entrypoint": "agents/e2e-runner.md"}
+    },
+    {
+      "id": "ecc.architect",
+      "provider": "ecc",
+      "kind": "agent",
+      "summary": "Produces architecture decisions for complex engineering systems.",
+      "taskKinds": ["planning"],
+      "keywords": ["architecture", "system design", "data model"],
+      "tools": ["filesystem", "search"],
+      "risks": ["filesystem-read"],
+      "cost": {"tokens": 8000, "latencyMs": 75000, "usd": 0.12},
+      "hosts": ["codex", "claude-code", "opencode", "cursor"],
+      "adapter": {"type": "prompt", "entrypoint": "agents/architect.md"}
+    },
+    {
+      "id": "gstack.office-hours",
+      "provider": "gstack",
+      "kind": "skill",
+      "summary": "Shapes product ideas, customer problems, and scope before implementation.",
+      "taskKinds": ["planning", "research"],
+      "keywords": ["plan", "product", "strategy", "idea", "research"],
+      "tools": ["filesystem"],
+      "risks": ["filesystem-read"],
+      "cost": {"tokens": 7000, "latencyMs": 60000, "usd": 0.1},
+      "hosts": ["codex", "claude-code", "opencode", "cursor"],
+      "adapter": {"type": "prompt", "entrypoint": "skills/office-hours/SKILL.md"}
+    },
+    {
+      "id": "gstack.plan-eng-review",
+      "provider": "gstack",
+      "kind": "skill",
+      "summary": "Reviews an engineering plan for completeness and operational risk.",
+      "taskKinds": ["planning"],
+      "keywords": ["engineering plan", "technical plan", "architecture review"],
+      "tools": ["filesystem"],
+      "risks": ["filesystem-read"],
+      "cost": {"tokens": 9000, "latencyMs": 80000, "usd": 0.13},
+      "hosts": ["codex", "claude-code", "opencode", "cursor"],
+      "adapter": {"type": "prompt", "entrypoint": "skills/plan-eng-review/SKILL.md"}
+    },
+    {
+      "id": "gstack.qa",
+      "provider": "gstack",
+      "kind": "skill",
+      "summary": "Runs interactive browser QA and reports reproducible failures.",
+      "taskKinds": ["browser-qa", "testing"],
+      "keywords": ["browser", "qa", "website", "visual", "chromium"],
+      "tools": ["browser", "filesystem"],
+      "risks": ["network-read", "subprocess"],
+      "cost": {"tokens": 8000, "latencyMs": 120000, "usd": 0.12},
+      "hosts": ["codex", "claude-code", "opencode"],
+      "adapter": {"type": "prompt", "entrypoint": "skills/qa/SKILL.md"}
+    },
+    {
+      "id": "gstack.ship",
+      "provider": "gstack",
+      "kind": "skill",
+      "summary": "Prepares releases, validates changes, and coordinates shipping.",
+      "taskKinds": ["release"],
+      "keywords": ["release", "deploy", "ship", "publish", "changelog", "canary"],
+      "tools": ["git", "github", "test-runner"],
+      "risks": ["filesystem-write", "network-write", "subprocess", "deployment"],
+      "cost": {"tokens": 10000, "latencyMs": 180000, "usd": 0.18},
+      "hosts": ["codex", "claude-code", "opencode"],
+      "adapter": {"type": "prompt", "entrypoint": "skills/ship/SKILL.md"}
+    },
+    {
+      "id": "gstack.cso",
+      "provider": "gstack",
+      "kind": "skill",
+      "summary": "Threat-models a system and enumerates abuse paths.",
+      "taskKinds": ["security"],
+      "keywords": ["threat model", "abuse path", "stride"],
+      "tools": ["filesystem"],
+      "risks": ["filesystem-read"],
+      "cost": {"tokens": 9000, "latencyMs": 90000, "usd": 0.14},
+      "hosts": ["codex", "claude-code", "opencode"],
+      "adapter": {"type": "prompt", "entrypoint": "skills/cso/SKILL.md"}
+    },
+    {
+      "id": "gstack.investigate",
+      "provider": "gstack",
+      "kind": "skill",
+      "summary": "Performs evidence-first runtime root-cause investigation.",
+      "taskKinds": ["debugging"],
+      "keywords": ["root cause", "runtime incident", "production failure"],
+      "tools": ["filesystem", "test-runner"],
+      "risks": ["filesystem-read", "subprocess"],
+      "cost": {"tokens": 10000, "latencyMs": 120000, "usd": 0.16},
+      "hosts": ["codex", "claude-code", "opencode"],
+      "adapter": {"type": "prompt", "entrypoint": "skills/investigate/SKILL.md"}
+    },
+    {
+      "id": "orchestra.git-status",
+      "provider": "orchestra",
+      "kind": "tool",
+      "summary": "Reads the current Git worktree status with a fixed command adapter.",
+      "taskKinds": ["review"],
+      "keywords": ["git", "status", "worktree"],
+      "tools": ["git"],
+      "risks": ["filesystem-read", "subprocess"],
+      "cost": {"tokens": 0, "latencyMs": 1000, "usd": 0},
+      "hosts": ["codex", "claude-code", "opencode", "cursor"],
+      "adapter": {"type": "command", "program": "git", "args": ["status", "--short"]}
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "sources": [
+    {
+      "id": "ecc",
+      "url": "https://github.com/affaan-m/ECC.git",
+      "commit": "ed387446052dfbc6b52de149406b70efa65edc59",
+      "license": "MIT"
+    },
+    {
+      "id": "gstack",
+      "url": "https://github.com/garrytan/gstack.git",
+      "commit": "a3259400a366593e0c909dd9ac3e59752efd2488",
+      "license": "MIT"
+    }
+  ]
+}

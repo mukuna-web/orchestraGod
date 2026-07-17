@@ -1,0 +1,48 @@
+{
+  "name": "orchestra-router",
+  "version": "0.1.0",
+  "description": "Typed, permission-aware capability router for ECC, gstack, and agent hosts.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "orchestra": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "orchestra.manifest.json",
+    "sources.lock.json",
+    "eval",
+    "licenses",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "node scripts/lint.mjs",
+    "build": "tsc -p tsconfig.build.json",
+    "generate": "npm run build && node dist/cli.js generate --output examples/generated",
+    "check:generated": "npm run build && node scripts/check-generated.mjs",
+    "eval": "npm run build && node dist/cli.js eval",
+    "security:scan": "node scripts/security-scan.mjs",
+    "test:installer": "npm run build && sh scripts/test-installer.sh",
+    "sbom": "mkdir -p artifacts && cyclonedx-npm --output-file artifacts/sbom.cdx.json --output-format JSON",
+    "demo": "npm run build && sh demo/demo.sh",
+    "verify": "npm run typecheck && npm run lint && npm run test:coverage && npm run build && npm run security:scan && npm run check:generated",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@cyclonedx/cyclonedx-npm": "6.0.0",
+    "@types/node": "24.13.3",
+    "@vitest/coverage-v8": "4.1.10",
+    "typescript": "7.0.2",
+    "vitest": "4.1.10"
+  }
+}
